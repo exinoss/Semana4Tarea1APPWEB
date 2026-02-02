@@ -1,0 +1,32 @@
+@model SisWood.Models.Maquinaria
+@{
+    ViewData["Title"] = "Detalles de Maquinaria";
+}
+
+<h2>Detalles de Maquinaria</h2>
+
+<div class="card">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Nombre)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.Nombre)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Marca)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.Marca)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Modelo)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.Modelo)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.FechaAdquisicion)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.FechaAdquisicion)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Estado)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.Estado)</dd>
+        </dl>
+    </div>
+</div>
+
+<div class="mt-3">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Editar</a>
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+</div>

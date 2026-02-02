@@ -1,0 +1,11 @@
+@model SisWood.Models.Venta
+@{
+    ViewData["Title"] = "Eliminar Venta";
+    ViewData["EntityName"] = "venta";
+    ViewData["DisplayValue"] = "Venta #" + Model.Id + " - " + Model.Cliente?.Nombre;
+    ViewData["Id"] = Model.Id;
+}
+
+<h2>Eliminar Venta</h2>
+
+<partial name="_DeleteConfirmation" model="Model" />

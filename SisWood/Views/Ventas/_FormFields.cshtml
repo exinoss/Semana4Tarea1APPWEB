@@ -1,0 +1,85 @@
+@model SisWood.Models.Venta
+
+<div class="mb-3">
+    <label asp-for="ClienteId" class="form-label fw-semibold"></label>
+    <select asp-for="ClienteId" class="form-select form-select-lg" asp-items="ViewBag.ClienteId">
+        <option value="">-- Seleccione un cliente --</option>
+    </select>
+    <span asp-validation-for="ClienteId" class="text-danger small"></span>
+</div>
+
+<div class="mb-4">
+    <label class="form-label fw-semibold">Productos de la Venta</label>
+    <div class="card">
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0" id="tablaProductos">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width: 40%">Producto</th>
+                        <th style="width: 15%">Cantidad</th>
+                        <th style="width: 20%">Precio Unit.</th>
+                        <th style="width: 20%">Subtotal</th>
+                        <th style="width: 5%"></th>
+                    </tr>
+                </thead>
+                <tbody id="productosBody">
+                    <tr class="producto-row" data-index="0">
+                        <td>
+                            <select name="DetalleVentas[0].ProductoId" class="form-select producto-select" required>
+                                <option value="">-- Seleccione --</option>
+                                @foreach (var producto in ViewBag.Productos as IEnumerable<SisWood.Models.Producto>)
+                                {
+                                    <option value="@producto.Id" data-precio="@producto.PrecioUnitario">@producto.Nombre - $@producto.PrecioUnitario</option>
+                                }
+                            </select>
+                        </td>
+                        <td>
+                            <input type="number" name="DetalleVentas[0].Cantidad" class="form-control cantidad-input" value="1" min="1" required />
+                        </td>
+                        <td>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input type="number" name="DetalleVentas[0].PrecioUnitario" class="form-control precio-input" step="0.01" min="0.01" required />
+                            </div>
+                        </td>
+                        <td>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input type="text" class="form-control subtotal-display" readonly />
+                            </div>
+                        </td>
+                        <td>
+                            <button type="button" class="btn btn-outline-danger btn-sm remove-row" title="Eliminar">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+                <tfoot class="table-secondary">
+                    <tr>
+                        <td colspan="3" class="text-end fw-bold">TOTAL:</td>
+                        <td>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input type="text" id="totalDisplay" class="form-control fw-bold" readonly />
+                                <input type="hidden" name="Total" id="totalHidden" />
+                            </div>
+                        </td>
+                        <td></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+        <div class="card-footer">
+            <button type="button" class="btn btn-outline-primary" id="addProducto">
+                <i class="bi bi-plus-lg"></i> Agregar Producto
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Observaciones" class="form-label fw-semibold"></label>
+    <textarea asp-for="Observaciones" class="form-control" rows="2" placeholder="Observaciones de la venta (opcional)"></textarea>
+    <span asp-validation-for="Observaciones" class="text-danger small"></span>
+</div>

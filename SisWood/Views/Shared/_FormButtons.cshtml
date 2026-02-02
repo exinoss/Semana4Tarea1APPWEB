@@ -1,0 +1,12 @@
+@* Botones reutilizables para formularios *@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+<div class="d-flex gap-2">
+    <button type="submit" class="btn btn-primary btn-lg">
+        <i class="bi bi-check-lg"></i> Guardar
+    </button>
+    <a asp-action="Index" class="btn btn-outline-secondary btn-lg">
+        <i class="bi bi-x-lg"></i> Cancelar
+    </a>
+</div>

@@ -1,0 +1,23 @@
+@* Modal de confirmación de eliminación reutilizable *@
+@{
+    var entityName = ViewData["EntityName"]?.ToString() ?? "elemento";
+    var displayValue = ViewData["DisplayValue"]?.ToString() ?? "";
+    var id = ViewData["Id"];
+}
+<div class="card border-danger">
+    <div class="card-header bg-danger text-white">
+        <h5 class="mb-0">Confirmar Eliminación</h5>
+    </div>
+    <div class="card-body">
+        <p>¿Está seguro que desea eliminar este @entityName?</p>
+        @if (!string.IsNullOrEmpty(displayValue))
+        {
+            <p><strong>@displayValue</strong></p>
+        }
+        <form asp-action="Delete" method="post">
+            <input type="hidden" name="id" value="@id" />
+            <button type="submit" class="btn btn-danger">Eliminar</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>

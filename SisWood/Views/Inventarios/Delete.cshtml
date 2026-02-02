@@ -1,0 +1,11 @@
+@model SisWood.Models.Inventario
+@{
+    ViewData["Title"] = "Eliminar Inventario";
+    ViewData["EntityName"] = "inventario";
+    ViewData["DisplayValue"] = Model.Producto?.Nombre ?? "Inventario #" + Model.Id;
+    ViewData["Id"] = Model.Id;
+}
+
+<h2>Eliminar Inventario</h2>
+
+<partial name="_DeleteConfirmation" model="Model" />

@@ -1,0 +1,29 @@
+@model SisWood.Models.Inventario
+
+<div class="mb-3">
+    <label asp-for="ProductoId" class="form-label fw-semibold"></label>
+    <select asp-for="ProductoId" class="form-select form-select-lg" asp-items="ViewBag.ProductoId">
+        <option value="">-- Seleccione un producto --</option>
+    </select>
+    <span asp-validation-for="ProductoId" class="text-danger small"></span>
+</div>
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="Cantidad" class="form-label fw-semibold"></label>
+        <div class="input-group">
+            <input asp-for="Cantidad" class="form-control" type="number" placeholder="0" />
+            <span class="input-group-text">unidades</span>
+        </div>
+        <span asp-validation-for="Cantidad" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="Ubicacion" class="form-label fw-semibold"></label>
+        <input asp-for="Ubicacion" class="form-control" placeholder="Ej: Bodega A, Estante 3" />
+        <span asp-validation-for="Ubicacion" class="text-danger small"></span>
+    </div>
+</div>
+<div class="mb-3">
+    <label asp-for="Observaciones" class="form-label fw-semibold"></label>
+    <textarea asp-for="Observaciones" class="form-control" rows="3" placeholder="Observaciones adicionales (opcional)"></textarea>
+    <span asp-validation-for="Observaciones" class="text-danger small"></span>
+</div>

@@ -1,0 +1,36 @@
+@model SisWood.Models.Maquinaria
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="Nombre" class="form-label fw-semibold"></label>
+        <input asp-for="Nombre" class="form-control form-control-lg" placeholder="Nombre de la maquinaria" />
+        <span asp-validation-for="Nombre" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="Estado" class="form-label fw-semibold"></label>
+        <select asp-for="Estado" class="form-select form-select-lg">
+            <option value="">-- Seleccione estado --</option>
+            <option value="Operativo">Operativo</option>
+            <option value="En Mantenimiento">En Mantenimiento</option>
+            <option value="Fuera de Servicio">Fuera de Servicio</option>
+        </select>
+        <span asp-validation-for="Estado" class="text-danger small"></span>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-4 mb-3">
+        <label asp-for="Marca" class="form-label fw-semibold"></label>
+        <input asp-for="Marca" class="form-control" placeholder="Ej: Caterpillar" />
+        <span asp-validation-for="Marca" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label asp-for="Modelo" class="form-label fw-semibold"></label>
+        <input asp-for="Modelo" class="form-control" placeholder="Ej: CAT-500" />
+        <span asp-validation-for="Modelo" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label asp-for="FechaAdquisicion" class="form-label fw-semibold"></label>
+        <input asp-for="FechaAdquisicion" class="form-control" type="date" />
+        <span asp-validation-for="FechaAdquisicion" class="text-danger small"></span>
+    </div>
+</div>

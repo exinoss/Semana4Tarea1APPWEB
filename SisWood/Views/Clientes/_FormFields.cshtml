@@ -1,0 +1,32 @@
+@model SisWood.Models.Cliente
+
+<div class="mb-3">
+    <label asp-for="Nombre" class="form-label fw-semibold"></label>
+    <input asp-for="Nombre" class="form-control form-control-lg" placeholder="Ingrese el nombre completo" />
+    <span asp-validation-for="Nombre" class="text-danger small"></span>
+</div>
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="Cedula" class="form-label fw-semibold"></label>
+        <input asp-for="Cedula" class="form-control" placeholder="Ej: 1234567890" />
+        <span asp-validation-for="Cedula" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="Telefono" class="form-label fw-semibold"></label>
+        <input asp-for="Telefono" class="form-control" placeholder="Ej: 0999999999" />
+        <span asp-validation-for="Telefono" class="text-danger small"></span>
+    </div>
+</div>
+<div class="mb-3">
+    <label asp-for="Email" class="form-label fw-semibold"></label>
+    <div class="input-group">
+        <span class="input-group-text">@@</span>
+        <input asp-for="Email" class="form-control" type="email" placeholder="correo@ejemplo.com" />
+    </div>
+    <span asp-validation-for="Email" class="text-danger small"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Direccion" class="form-label fw-semibold"></label>
+    <textarea asp-for="Direccion" class="form-control" rows="3" placeholder="Dirección completa"></textarea>
+    <span asp-validation-for="Direccion" class="text-danger small"></span>
+</div>
